@@ -1,9 +1,18 @@
-import React from 'react'
+import Header from "./Header";
+import MainContainer from "./MainContainer";
+import SecondaryContainer from "./SecondaryContainer";
+import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 
 const Browse = () => {
-  return (
-    <div>Browse</div>
-  )
-}
+  useNowPlayingMovies();
 
-export default Browse
+  return (
+    <div className="min-h-screen w-full bg-black text-white">
+      <Header />
+      <MainContainer />
+      <SecondaryContainer />
+    </div>
+  );
+};
+
+export default Browse;
