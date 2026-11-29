@@ -1,12 +1,9 @@
 
-
-
 export const API_OPTIONS ={
-
     method: "GET",
     headers:{
         accept:"application/json",
-        Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3YTQ4YTk4YTQ0MjZiNGVhMjc4ZmViNDZiY2ZjMWI0NCIsIm5iZiI6MTc5NTg2MTY5Mi40NDIsInN1YiI6IjZiMGFhY2JjOWYzMjNmYjcwZDYxNWYzYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.pWvZAPaLoPY_jgRf6h9ulDM7Jj-ZYdrF7aKmG3Q_lII"
+        Authorization:"Bearer " + process.env.REACT_APP_TMDB_KEY,
     }
 }
 
@@ -21,3 +18,18 @@ export const DEFAULT_AVATAR =
       <path d="M 30 62 Q 50 78 70 62" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
     </svg>
   `);
+
+
+  export const IMG_CDN_URL="https://image.tmdb.org/t/p/w500/"
+
+
+  export const SUPPORTED_LANGUAGES = [
+  { identifier: "en", name: "English" },
+  { identifier: "hindi", name: "हिन्दी (Hindi)" },
+  { identifier: "spanish", name: "Español (Spanish)" },
+  { identifier: "telugu", name: "తెలుగు (Telugu)" },
+];
+
+
+
+

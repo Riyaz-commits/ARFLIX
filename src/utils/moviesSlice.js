@@ -14,9 +14,15 @@ const moviesSlice = createSlice({
 
         addTrailerVideo:(state,action)=>{
             state.trailerVideo = action.payload;
+        },
+        addpopularMovies: (state, action)=>{
+            state.popularMovies= action.payload;
+        },
+        addMustWatchMovies: (state, action)=>{
+            state.mustWatchMovies= action.payload;
         }
     }
 })
 
-export const {addNowPlayingMovies,addTrailerVideo} = moviesSlice.actions;
+export const {addNowPlayingMovies,addTrailerVideo,addpopularMovies,addMustWatchMovies} = moviesSlice.actions;
 export default moviesSlice.reducer;  

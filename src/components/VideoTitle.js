@@ -12,9 +12,15 @@ const VideoTitle = ({ title, overview }) => {
       <div className="mt-3 flex items-center gap-2.5 md:mt-5 md:gap-3">
         <button
           type="button"
-          className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-white px-4 py-1.5 text-xs font-bold text-black transition hover:bg-white/80 active:scale-95 md:gap-2 md:bg-gray-500/60 md:px-10 md:py-3.5 md:text-lg md:font-semibold md:text-white md:backdrop-blur-xs md:hover:bg-gray-500/80"
+          className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-4 py-1.5 text-xs font-bold text-black transition hover:bg-white/80 active:scale-95 md:gap-2 md:bg-gray-500/60 md:px-10 md:py-3.5 md:text-lg md:font-semibold md:text-white md:backdrop-blur-xs md:hover:bg-gray-500/80 bg-white"
         >
-          <span>▶</span>
+          <svg
+            className="h-3.5 w-3.5 fill-black md:h-6 md:w-6"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
           <span>Play</span>
         </button>
 

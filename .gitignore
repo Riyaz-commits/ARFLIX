@@ -25,3 +25,4 @@ src/utils/firebase.js
 arflix-gpt/src/utils/firebase.js
 src/utils/firebase.js
 **/firebase.js
+.env

@@ -17,7 +17,7 @@ const useNowPlayingMovies = () => {
         console.log(json.results)
         dispatch(addNowPlayingMovies(json.results));
       } catch (err) {
-        console.error(err);
+        console.error("Failed to fetch TMDB movies:", err);
       }
     };
 

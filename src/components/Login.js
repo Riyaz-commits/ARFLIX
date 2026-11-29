@@ -2,6 +2,7 @@ import Header from "./Header";
 import bgImage from "../img/netflix.jpg";
 import { useRef, useState } from "react";
 import { checkValidData } from "../utils/validate";
+import { useNavigate } from "react-router-dom";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -15,7 +16,7 @@ const Login = () => {
   const [isSignInForm, setSignInForm] = useState(true);
   const [errorMessage, setErrorMessage] = useState(null);
   const dispatch = useDispatch();
-
+  const navigate = useNavigate();
   const toggleSignInForm = () => {
     setSignInForm(!isSignInForm);
   };
@@ -65,7 +66,7 @@ const Login = () => {
         password.current.value
       )
         .then((userCredential) => {
-          // onAuthStateChanged in Header.js handles Redux update & navigation
+         navigate("/browse");
         })
         .catch((error) => {
           setErrorMessage(error.code + " - " + error.message);

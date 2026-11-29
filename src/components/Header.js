@@ -4,20 +4,30 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { auth } from "../utils/firebase";
 import { addUser, removeUser } from "../utils/userSlice";
-import {DEFAULT_AVATAR} from "../utils/constants";
-
+import { DEFAULT_AVATAR, SUPPORTED_LANGUAGES } from "../utils/constants";
+import { toggleGptSearchView } from "../utils/gptSlice";
+import { changeLanguage } from "../utils/configSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector((store) => store.user);
+  const showGptSearch = useSelector((store) => store.gpt.showGptSearch);
+  const selectedLang = useSelector((store) => store.config?.lang || "en");
   const [menuOpen, setMenuOpen] = useState(false);
-
   const handleSignOut = () => {
     setMenuOpen(false);
     signOut(auth).catch((error) => {
       console.error("Sign-out error:", error);
     });
+  };
+
+  const handleGptSearchClick = () => {
+    dispatch(toggleGptSearchView());
+  };
+
+  const handleLanguageChange = (e) => {
+    dispatch(changeLanguage(e.target.value));
   };
 
   useEffect(() => {
@@ -40,11 +50,11 @@ const Header = () => {
     });
 
     return () => unsubscribe();
-  }, [dispatch, navigate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 z-20 flex w-full items-center justify-between bg-black px-4 py-3 md:px-8 md:py-4">
-      {/* Logo: smaller on mobile, full size on desktop */}
+    <header className="fixed top-0 left-0 right-0 z-50 flex w-full items-center justify-between bg-black px-4 py-3 md:px-8 md:py-4">
       <img
         className="w-24 sm:w-32 md:w-40"
         src="https://occ.a.nflxso.net/dnmt/api/v6/iL4oJVDYZ8KLSrJ6eG2OwtghbfQ/AAAAAVIENVPMEM3Kn4hVzJseX4N8xPjtBDIpwuFDucWksdxQZ8Ss6Xf8U_vt7ThYYfRmzq0x1CS3nOwTGyVrgADvwfB_tPiK_liS2RjvI40RJSzbKRk-o8b3nCxHfCCnBsyB2XBB9_vRoSmN.svg"
@@ -53,19 +63,36 @@ const Header = () => {
 
       {user && (
         <div className="flex items-center gap-2.5 md:gap-4">
-          {/* Go-GPT Button */}
+          {showGptSearch && (
+            <select
+              value={selectedLang}
+              onChange={handleLanguageChange}
+              className="cursor-pointer rounded-md border border-white/25 bg-neutral-900 px-2.5 py-1.5 text-xs font-medium text-white transition hover:border-white/60 focus:outline-none focus:ring-1 focus:ring-red-600 md:px-3 md:text-sm"
+            >
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <option
+                  key={lang.identifier}
+                  value={lang.identifier}
+                  className="bg-neutral-900 text-white"
+                >
+                  {lang.name}
+                </option>
+              ))}
+            </select>
+          )}
+
           <button
             type="button"
             className="flex cursor-pointer items-center gap-1 rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 px-3 py-1.5 text-xs font-semibold text-white shadow-md shadow-indigo-500/30 transition duration-200 hover:brightness-110 active:scale-95 md:px-4 md:text-sm"
+            onClick={handleGptSearchClick}
           >
             <span>✦</span>
-            <span>GPT-Riyaz</span>
+            <span>{showGptSearch ? "Homepage" : "GPT-Riyaz"}</span>
           </button>
 
-          {/* Desktop View: Inline Name + Sign Out (Hidden on Mobile) */}
           <div className="hidden items-center gap-3 md:flex">
             <img
-              className="h-9 w-9 rounded bg-red-400 object-cover"
+              className="h-9 w-9 rounded object-cover"
               alt="User Avatar"
               src={user.photoURL || DEFAULT_AVATAR}
               referrerPolicy="no-referrer"
@@ -95,7 +122,7 @@ const Header = () => {
               aria-label="Open profile menu"
             >
               <img
-                className="h-8 w-8 rounded bg-red-400 object-cover ring-1 ring-white/25"
+                className="h-8 w-8 rounded object-cover ring-1 ring-white/25"
                 alt="User Avatar"
                 src={user.photoURL || DEFAULT_AVATAR}
                 referrerPolicy="no-referrer"
