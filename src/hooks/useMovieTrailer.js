@@ -1,13 +1,14 @@
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { API_OPTIONS } from "../utils/constants";
 import { addTrailerVideo } from "../utils/moviesSlice";
 
 const useMovieTrailer = (movie_Id) => {
   const dispatch = useDispatch();
+  const trailerVideo = useSelector((store) => store.movies?.trailerVideo);
 
   useEffect(() => {
-    if (!movie_Id) return;
+    if (!movie_Id || trailerVideo) return;
 
     const getMovieVideos = async () => {
       try {
@@ -36,7 +37,7 @@ const useMovieTrailer = (movie_Id) => {
     };
 
     getMovieVideos();
-  }, [movie_Id, dispatch]);
+  }, [movie_Id, trailerVideo, dispatch]);
 };
 
 export default useMovieTrailer;

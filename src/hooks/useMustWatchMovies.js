@@ -1,12 +1,15 @@
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { API_OPTIONS } from "../utils/constants";
 import { addMustWatchMovies } from "../utils/moviesSlice";
 
 const useMustWatchMovies = () => {
   const dispatch = useDispatch();
+  const mustWatchMovies = useSelector((store) => store.movies?.mustWatchMovies);
 
   useEffect(() => {
+    if (mustWatchMovies) return;
+
     const getMustWatchMovies = async () => {
       try {
         const data = await fetch(
@@ -14,7 +17,6 @@ const useMustWatchMovies = () => {
           API_OPTIONS
         );
         const json = await data.json();
-        console.log(json.results)
         dispatch(addMustWatchMovies(json.results));
       } catch (err) {
         console.error(err);
@@ -22,7 +24,7 @@ const useMustWatchMovies = () => {
     };
 
     getMustWatchMovies();
-  }, [dispatch]);
+  }, [mustWatchMovies, dispatch]);
 };
 
 export default useMustWatchMovies;

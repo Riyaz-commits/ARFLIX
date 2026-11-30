@@ -13,11 +13,10 @@ const GPTSearchBar = () => {
   const handleGptSearchClick = async () => {
     const query = searchText.current.value.trim();
     if (!query) return;
-
     const gptQuery =
       "Act as a movie recommendation system and suggest some movies for the query: " +
       query +
-      ". Only give me names of 5 movies, comma separated like the example result given ahead. Example Result: TROY, 300, Avengers, RRR, Herapheri";
+      ". Only give me names of 10 movies, comma separated like the example result given ahead. Example Result: TROY, 300, Avengers, RRR, Herapheri";
 
     try {
       const response = await ai.models.generateContent({
